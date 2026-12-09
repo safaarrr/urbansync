@@ -10,6 +10,8 @@ export default function PageTransition() {
     const gradientCurtain = document.querySelector<HTMLElement>(".page-transition-gradient");
     const inkCurtain = document.querySelector<HTMLElement>(".page-transition-ink");
     if (!gradientCurtain || !inkCurtain) return;
+    const gradient = gradientCurtain;
+    const ink = inkCurtain;
 
     let busy = false;
     let releaseTimer: number | undefined;
@@ -37,11 +39,11 @@ export default function PageTransition() {
 
       event.preventDefault();
       busy = true;
-      gradientCurtain.classList.remove("is-running");
-      inkCurtain.classList.remove("is-running");
-      void gradientCurtain.offsetWidth;
-      gradientCurtain.classList.add("is-running");
-      inkCurtain.classList.add("is-running");
+      gradient.classList.remove("is-running");
+      ink.classList.remove("is-running");
+      void gradient.offsetWidth;
+      gradient.classList.add("is-running");
+      ink.classList.add("is-running");
 
       window.clearTimeout(scrollTimer);
       window.clearTimeout(releaseTimer);
@@ -52,8 +54,8 @@ export default function PageTransition() {
       }, 520);
 
       releaseTimer = window.setTimeout(() => {
-        gradientCurtain.classList.remove("is-running");
-        inkCurtain.classList.remove("is-running");
+        gradient.classList.remove("is-running");
+        ink.classList.remove("is-running");
         busy = false;
       }, 1450);
     }
