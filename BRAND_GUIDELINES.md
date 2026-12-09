@@ -4,9 +4,10 @@
 Urban Sync is an independent creative studio. The identity should feel thoughtful, contemporary, warm and quietly confident. Use clear editorial layouts, intentional spacing and restrained motion. Avoid generic “tech startup” visual tropes.
 
 ## Approved logo
-- Use the approved interlocking two-part gradient symbol supplied at `public/brand/04-sunset-cloud-gradient.jpg`.
+- Use the approved background-removed interlocking gradient symbol supplied at `public/brand/Interlocking Gradient Swooshes Logo.png`.
+- This PNG has a transparent background; use it directly for the header, footer and hero.
 - Do not redraw, trace, rotate, stretch, recolour, add effects to, or separate the symbol's two forms.
-- Preserve its original proportions and warm light background. Keep clear space around it; at minimum, leave clear space equal to one tenth of the symbol's rendered width.
+- Preserve its original proportions and transparency. Keep clear space around it; at minimum, leave clear space equal to one tenth of the symbol's rendered width.
 - For a small brand lockup, pair the symbol with the URBAN SYNC wordmark in Sora Semibold. Do not bake the wordmark into the symbol.
 - The favicon at `public/icon.webp` uses the approved symbol artwork on a square Soft Cream canvas.
 
