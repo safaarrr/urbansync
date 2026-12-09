@@ -60,6 +60,62 @@ function ServiceIcon({ type }: { type: (typeof services)[number]["icon"] }) {
   );
 }
 
+function ServicePreview({ type }: { type: (typeof services)[number]["icon"] }) {
+  return (
+    <div className={`service-preview service-preview-${type}`} aria-hidden="true">
+      {type === "website" && (
+        <div className="preview-browser">
+          <div className="preview-browser-bar"><i /><i /><i /><span>YOUR BRAND ONLINE</span></div>
+          <div className="preview-browser-body">
+            <div className="preview-browser-lines"><b /><i /><i /></div>
+            <div className="preview-browser-art"><span /></div>
+          </div>
+          <div className="preview-browser-footer"><i /><i /><i /></div>
+        </div>
+      )}
+      {type === "application" && (
+        <div className="preview-dashboard">
+          <div className="preview-dash-sidebar"><i /><i /><i /><i /></div>
+          <div className="preview-dash-main">
+            <div className="preview-dash-heading"><b /><i /></div>
+            <div className="preview-dash-stats"><i /><i /><i /></div>
+            <div className="preview-dash-chart">
+              <span /><span /><span /><span /><span /><span /><span />
+            </div>
+          </div>
+        </div>
+      )}
+      {type === "branding" && (
+        <div className="preview-brand-deck">
+          <div className="preview-brand-card preview-brand-card-back">BRAND<br />STORY</div>
+          <div className="preview-brand-card preview-brand-card-mid">COLOUR<br /><span>FORM</span></div>
+          <div className="preview-brand-card preview-brand-card-front"><i /><b>YOUR<br />IDENTITY</b></div>
+        </div>
+      )}
+      {type === "video" && (
+        <div className="preview-video-frame">
+          <i className="preview-video-corner preview-video-corner-one" />
+          <i className="preview-video-corner preview-video-corner-two" />
+          <i className="preview-video-corner preview-video-corner-three" />
+          <i className="preview-video-corner preview-video-corner-four" />
+          <span className="preview-video-rec">REC</span>
+          <span className="preview-video-sun" />
+          <span className="preview-video-focus" />
+          <span className="preview-video-caption">FRAME THE MOMENT</span>
+        </div>
+      )}
+      {type === "marketing" && (
+        <div className="preview-marketing-board">
+          <div className="preview-marketing-message preview-marketing-message-one">A fresh idea is on its way.</div>
+          <div className="preview-marketing-message preview-marketing-message-two">Let's grow your reach.</div>
+          <div className="preview-marketing-message preview-marketing-message-three"><i /><i /><i /></div>
+          <div className="preview-marketing-bars"><i /><i /><i /><i /><i /></div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function createWhatsAppUrl(service: string) {
   const message = [
     "Hi Urban Sync, I'd like to enquire about your services.",
@@ -153,6 +209,7 @@ export default function ServicesGrid() {
               ×
             </button>
             <span className="service-modal-kicker">SERVICE {activeService.number} / URBAN SYNC</span>
+            <ServicePreview type={activeService.icon} />
             <span className="service-modal-icon"><ServiceIcon type={activeService.icon} /></span>
             <h3 id="service-modal-title">{activeService.title}</h3>
             <p id="service-modal-description">{activeService.description}</p>
