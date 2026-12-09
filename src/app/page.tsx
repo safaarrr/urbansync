@@ -97,7 +97,6 @@ export default function Home() {
                 width={985}
                 height={805}
                 priority
-                quality={88}
                 sizes="(max-width: 760px) calc(100vw - 50px), min(48vw, 560px)"
                 className="hero-mark"
               />

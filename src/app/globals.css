@@ -27,7 +27,7 @@ button, a, input, textarea, select, summary { -webkit-tap-highlight-color: trans
 .top-shell { background: var(--cream); }
 .site-header { display: flex; align-items: center; justify-content: space-between; height: 92px; border-bottom: 1px solid rgba(36,27,43,.09); }
 .brand-lockup { display: inline-flex; align-items: center; gap: 11px; white-space: nowrap; }
-.brand-symbol { display: block; width: 52px; height: 39px; object-fit: contain; border-radius: 7px; }
+.brand-symbol { display: block; width: 52px; height: auto; object-fit: contain; }
 .brand-lockup > span { font: 600 15px/1 var(--display); letter-spacing: -.07em; }
 .desktop-nav { display: flex; align-items: center; gap: clamp(20px,3vw,42px); }
 .desktop-nav a, .header-cta { font-size: 12px; font-weight: 600; }
@@ -166,7 +166,7 @@ button, a, input, textarea, select, summary { -webkit-tap-highlight-color: trans
 @media (max-width: 700px) {
   .page-wrap { width: calc(100% - 38px); }
   .site-header { height: 76px; }
-  .brand-symbol { width: 45px; height: 34px; }
+  .brand-symbol { width: 45px; height: auto; }
   .brand-lockup > span { font-size: 13px; }
   .desktop-nav, .header-cta { display: none; }
   .mobile-nav { position: relative; display: block; }
