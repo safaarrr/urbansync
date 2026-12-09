@@ -30,14 +30,15 @@ export default function ContactForm() {
     ].join("\n");
 
     const whatsappUrl = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(enquiry);
-    const opened = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    const opened = window.open(whatsappUrl, "_blank");
 
-    if (!opened) {
-      window.location.href = whatsappUrl;
+    if (opened) {
+      opened.opener = null;
+      setStatus("WhatsApp is ready with your enquiry. Review the message and tap Send to contact Urban Sync.");
       return;
     }
 
-    setStatus("WhatsApp is ready with your enquiry. Review the message and tap Send to contact Urban Sync.");
+    window.location.href = whatsappUrl;
   }
 
   return (
