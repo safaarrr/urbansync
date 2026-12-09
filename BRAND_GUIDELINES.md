@@ -8,7 +8,7 @@ Urban Sync is an independent creative studio. The identity should feel thoughtfu
 - Do not redraw, trace, rotate, stretch, recolour, add effects to, or separate the symbol's two forms.
 - Preserve its original proportions and warm light background. Keep clear space around it; at minimum, leave clear space equal to one tenth of the symbol's rendered width.
 - For a small brand lockup, pair the symbol with the URBAN SYNC wordmark in Sora Semibold. Do not bake the wordmark into the symbol.
-- The favicon uses the same approved symbol artwork.
+- The favicon at `public/icon.svg` displays the same approved symbol artwork from `public/brand/urban-sync-symbol.webp` on a Soft Cream square.
 
 ## Colour palette
 | Role / saved name | Hex | Use |
