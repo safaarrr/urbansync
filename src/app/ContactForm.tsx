@@ -9,28 +9,35 @@ const initialForm = {
   message: ""
 };
 
+const whatsappNumber = "918075641889";
+
 export default function ContactForm() {
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState("");
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
     const enquiry = [
-      "URBAN SYNC — PROJECT ENQUIRY",
+      "Hi Urban Sync, I'd like to make an enquiry.",
       "",
-      "Name: " + form.name,
-      "Email: " + form.email,
+      "Name: " + form.name.trim(),
+      "Email: " + form.email.trim(),
       "Interested in: " + form.service,
       "",
-      form.message
+      "Project details:",
+      form.message.trim()
     ].join("\n");
 
-    try {
-      await navigator.clipboard.writeText(enquiry);
-      setStatus("Your enquiry has been copied. Paste it into your preferred email or messaging app to send it.");
-    } catch {
-      setStatus("Clipboard access was unavailable. Please copy the details from the form and send them through your preferred contact channel.");
+    const whatsappUrl = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(enquiry);
+    const opened = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+    if (!opened) {
+      window.location.href = whatsappUrl;
+      return;
     }
+
+    setStatus("WhatsApp is ready with your enquiry. Review the message and tap Send to contact Urban Sync.");
   }
 
   return (
@@ -87,9 +94,9 @@ export default function ContactForm() {
 
       <div className="form-end">
         <button className="button button-dark" type="submit">
-          Copy project enquiry <span aria-hidden="true">↗</span>
+          Enquiry Now <span aria-hidden="true">↗</span>
         </button>
-        <p className="form-note">Your message stays on your device. This form does not send automatically.</p>
+        <p className="form-note">Your enquiry will open in WhatsApp to +91 80756 41889. Review the message and tap Send.</p>
       </div>
       {status && <p className="form-status" role="status">{status}</p>}
     </form>
