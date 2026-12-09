@@ -1,5 +1,6 @@
 import Image from "next/image";
 import ContactForm from "./ContactForm";
+import MobileNav from "./MobileNav";
 
 const services = [
   {
@@ -47,9 +48,9 @@ function Brand({ footer = false }: { footer?: boolean }) {
       <Image
         src="/brand/urban-sync-symbol.webp"
         alt=""
-        width={44}
-        height={33}
-        priority={!footer}
+        width={520}
+        height={421}
+        sizes="52px"
         className="brand-symbol"
       />
       <span>URBAN SYNC</span>
@@ -70,15 +71,7 @@ export default function Home() {
             ))}
           </nav>
           <a className="header-cta" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
-          <details className="mobile-nav">
-            <summary aria-label="Open navigation"><span></span><span></span></summary>
-            <nav aria-label="Mobile navigation">
-              {navItems.map(([label, href]) => (
-                <a href={href} key={href}>{label}</a>
-              ))}
-              <a href="#contact">Start a project ↗</a>
-            </nav>
-          </details>
+          <MobileNav />
         </header>
 
         <section className="hero page-wrap" id="main-content" aria-labelledby="hero-title">
@@ -98,12 +91,12 @@ export default function Home() {
           <div className="hero-art" aria-label="Urban Sync brand symbol">
             <div className="art-frame">
               <Image
-                src="/brand/urban-sync-mark.webp"
+                src="/brand/urban-sync-symbol.webp"
                 alt="Urban Sync's approved interlocking gradient symbol"
-                width={800}
-                height={600}
+                width={520}
+                height={421}
                 priority
-                sizes="(max-width: 760px) 90vw, 48vw"
+                sizes="(max-width: 760px) calc(100vw - 50px), min(48vw, 560px)"
                 className="hero-mark"
               />
               <div className="art-caption art-caption-top">A creative studio<br />for what comes next</div>
