@@ -23,7 +23,7 @@ npm run dev
 | Sunset Pink | `#FFB68C` |
 | Soft Cream | `#FFF8F3` |
 
-The approved Urban Sync symbol is stored at `public/brand/urban-sync-mark.webp`.
+The approved Urban Sync symbol is stored at `public/brand/04-sunset-cloud-gradient.jpg`.
 
 ## Website contents
 - Studio introduction and positioning
