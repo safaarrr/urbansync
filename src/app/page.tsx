@@ -46,10 +46,10 @@ function Brand({ footer = false }: { footer?: boolean }) {
   return (
     <a className="brand-lockup" href="#top" aria-label="Urban Sync — home">
       <Image
-        src="/brand/urban-sync-symbol.webp"
+        src="/brand/04-sunset-cloud-gradient.jpg"
         alt=""
-        width={520}
-        height={421}
+        width={1600}
+        height={1200}
         sizes="52px"
         className="brand-symbol"
       />
@@ -91,10 +91,10 @@ export default function Home() {
           <div className="hero-art" aria-label="Urban Sync brand symbol">
             <div className="art-frame">
               <Image
-                src="/brand/urban-sync-symbol.webp"
-                alt="Urban Sync's approved interlocking gradient symbol"
-                width={520}
-                height={421}
+                src="/brand/04-sunset-cloud-gradient.jpg"
+                alt="Urban Sync logo artwork in the Sunset Cloud gradient"
+                width={1600}
+                height={1200}
                 priority
                 sizes="(max-width: 760px) calc(100vw - 50px), min(48vw, 560px)"
                 className="hero-mark"
