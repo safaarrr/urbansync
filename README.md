@@ -1,27 +1,38 @@
 # Urban Sync — Creative Studio Website
 
-A premium, responsive website for Urban Sync, a creative studio offering website development, web application development, branding and design, video production and editing, and digital marketing.
+The official website project for Urban Sync.
 
 ## Stack
 - Next.js App Router
-- TypeScript
-- Tailwind CSS v4
-- Lucide React icons
+- React + TypeScript
+- Tailwind CSS v4 (available for future component styling)
+- Custom responsive CSS for the core visual system
 
-## Run locally
+## Local development
 ```bash
 npm install
 npm run dev
 ```
 
 ## Brand system
-- Deep Cloud: `#241B2B`
-- Urban Purple: `#7651B5`
-- Dream Blue: `#F08A9B`
-- Sunset Pink: `#FFB68C`
-- Soft Cream: `#FFF8F3`
+| Token | Hex |
+|---|---|
+| Deep Cloud | `#241B2B` |
+| Urban Purple | `#7651B5` |
+| Dream Blue | `#F08A9B` |
+| Sunset Pink | `#FFB68C` |
+| Soft Cream | `#FFF8F3` |
 
-Display type: Sora. Body type: Plus Jakarta Sans. Editorial accent: Cormorant Garamond.
+The approved Urban Sync symbol is stored at `public/brand/urban-sync-mark.webp`.
 
-## Notes
-The contact form currently uses a mailto-based handoff and needs a production endpoint (for example, Resend or a CRM) before launch. Project cards are clearly marked as concept placeholders until real case studies are supplied.
+## Website contents
+- Studio introduction and positioning
+- Five confirmed service areas
+- Studio visual explorations (clearly identified as concepts, not client case studies)
+- A simple three-stage working approach
+- Responsive project-enquiry form
+
+## Before launch
+The enquiry form currently formats and copies a ready-to-send message to the visitor's clipboard. Connect a mail provider, CRM or server endpoint before treating it as a live submission form. Add verified social profile URLs and real project case studies when those are ready.
+
+No client names, testimonials, performance metrics or contact details have been invented.
