@@ -380,6 +380,82 @@ button, a, input, textarea, select, summary { -webkit-tap-highlight-color: trans
   @keyframes enter-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes enter-soft { from { opacity: 0; transform: translateY(20px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 }
+
+/* Interaction motion and per-service transition variants from the supplied reference */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .desktop-nav a {
+    position: relative;
+    transition: transform .4s cubic-bezier(.34,1.56,.64,1), color .25s ease, text-shadow .25s ease;
+    will-change: transform;
+  }
+  .desktop-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -7px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg,var(--purple),var(--rose),var(--peach));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s ease;
+  }
+  .desktop-nav a:hover {
+    color: var(--purple);
+    transform: translateY(-4px) scale(1.06);
+    text-shadow: 0 8px 20px rgba(240,138,155,.25);
+  }
+  .desktop-nav a:hover::after { transform: scaleX(1); }
+  .desktop-nav a:active { transform: translateY(0) scale(.96); transition-duration: .12s; }
+
+  .header-cta,
+  .button-dark {
+    transition: transform .42s cubic-bezier(.34,1.56,.64,1), background-color .28s ease, box-shadow .28s ease;
+  }
+  .header-cta:hover,
+  .button-dark:hover {
+    transform: translateY(-3px) scale(1.045);
+    box-shadow: 0 12px 26px rgba(36,27,43,.15);
+  }
+  .header-cta:active,
+  .button-dark:active { transform: translateY(0) scale(.96); transition-duration: .12s; }
+
+  .approach-grid article {
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s ease;
+  }
+  .approach-grid article:hover { transform: translateY(-6px); }
+}
+
+/* Each existing service preview enters with a different reference transition */
+@media (prefers-reduced-motion: no-preference) {
+  .service-preview-website { animation: preview-demo-zoom .85s cubic-bezier(.2,.8,.2,1) both; }
+  .service-preview-application { animation: preview-demo-slide .85s cubic-bezier(.77,0,.18,1) both; }
+  .service-preview-branding { animation: preview-demo-flip .9s cubic-bezier(.2,.8,.2,1) both; }
+  .service-preview-video { animation: preview-demo-circle .95s cubic-bezier(.65,0,.35,1) both; }
+  .service-preview-marketing { animation: preview-demo-curtain .95s cubic-bezier(.77,0,.18,1) both; }
+}
+@keyframes preview-demo-zoom {
+  from { opacity: 0; transform: scale(1.16); filter: blur(10px); }
+  to { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+@keyframes preview-demo-slide {
+  from { opacity: .35; transform: translateX(45px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes preview-demo-flip {
+  from { opacity: 0; transform: perspective(700px) rotateY(-72deg); }
+  to { opacity: 1; transform: perspective(700px) rotateY(0); }
+}
+@keyframes preview-demo-circle {
+  from { clip-path: circle(0 at 50% 50%); }
+  to { clip-path: circle(78% at 50% 50%); }
+}
+@keyframes preview-demo-curtain {
+  from { clip-path: inset(0 50% 0 50%); }
+  to { clip-path: inset(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
