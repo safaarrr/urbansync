@@ -3,6 +3,7 @@ import ContactForm from "./ContactForm";
 import MobileNav from "./MobileNav";
 import ServicesGrid from "./ServicesGrid";
 import ScrollRevealObserver from "./ScrollRevealObserver";
+import PageTransition from "./PageTransition";
 import FloatingContact from "./FloatingContact";
 
 const navItems = [
@@ -32,6 +33,7 @@ export default function Home() {
   return (
     <main id="top">
             <ScrollRevealObserver />
+      <PageTransition />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="top-shell">
         <header className="site-header page-wrap">
