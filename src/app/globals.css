@@ -1297,6 +1297,7 @@ button, a, input, textarea, select, summary { -webkit-tap-highlight-color: trans
   .hero-brand-orbit-one,
   .hero-brand-orbit-two,
   .service-card,
+  .service-preview,
   .service-preview *,
   .service-preview::before {
     animation: none !important;
@@ -1307,6 +1308,11 @@ button, a, input, textarea, select, summary { -webkit-tap-highlight-color: trans
   }
   .page-transition-ink,
   .page-transition-gradient { display: none !important; }
+  .desktop-nav a,
+  .desktop-nav a::after,
+  .header-cta,
+  .button-dark,
+  .approach-grid article { transition: none !important; }
 }
 @media (max-width: 700px) {
   .service-preview { height: 150px; }
