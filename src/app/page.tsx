@@ -1,39 +1,10 @@
 import Image from "next/image";
 import ContactForm from "./ContactForm";
 import MobileNav from "./MobileNav";
-
-const services = [
-  {
-    number: "01",
-    title: "Website development",
-    description: "Distinctive digital homes that bring your business to life and make the right first impression.",
-    details: ["Business websites", "Portfolio websites", "Landing pages"]
-  },
-  {
-    number: "02",
-    title: "Web application development",
-    description: "Purpose-built web experiences that make complex tasks feel clear, useful and effortless.",
-    details: ["Custom web applications", "Admin dashboards"]
-  },
-  {
-    number: "03",
-    title: "Branding & design",
-    description: "A visual identity with a point of view — thoughtful, recognisable and made to feel like you.",
-    details: ["Logo design", "Graphic design", "Brand identity"]
-  },
-  {
-    number: "04",
-    title: "Video production & editing",
-    description: "Visual stories with rhythm and intention, shaped for the way people watch today.",
-    details: ["Video editing", "Promotional videos", "Reels"]
-  },
-  {
-    number: "05",
-    title: "Digital marketing",
-    description: "Creative communication that helps your brand show up consistently and connect with its audience.",
-    details: ["Social media marketing", "Digital promotion"]
-  }
-];
+import ServicesGrid from "./ServicesGrid";
+import ScrollRevealObserver from "./ScrollRevealObserver";
+import LogoFilter from "./LogoFilter";
+import FloatingContact from "./FloatingContact";
 
 const navItems = [
   ["Studio", "#studio"],
@@ -61,6 +32,8 @@ function Brand({ footer = false }: { footer?: boolean }) {
 export default function Home() {
   return (
     <main id="top">
+      <LogoFilter />
+      <ScrollRevealObserver />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="top-shell">
         <header className="site-header page-wrap">
@@ -69,6 +42,7 @@ export default function Home() {
             {navItems.map(([label, href]) => (
               <a href={href} key={href}>{label}</a>
             ))}
+            <a className="desktop-social-link" href="https://www.instagram.com/urban.sync_/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
           </nav>
           <a className="header-cta" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
           <MobileNav />
@@ -88,32 +62,36 @@ export default function Home() {
             <div className="hero-footnote"><span className="status-dot"></span> Thoughtfully made. Made to matter.</div>
           </div>
 
-          <div className="hero-art" aria-label="Urban Sync brand symbol">
-            <div className="art-frame">
-              <Image
-                src="/brand/04-sunset-cloud-gradient.jpg"
-                alt="Urban Sync logo artwork in the Sunset Cloud gradient"
-                width={1600}
-                height={1200}
-                priority
-                sizes="(max-width: 760px) calc(100vw - 50px), min(48vw, 560px)"
-                className="hero-mark"
-              />
-              <div className="art-caption art-caption-top">A creative studio<br />for what comes next</div>
-              <div className="art-caption art-caption-bottom"><span>URBAN SYNC</span><span>01 / 05</span></div>
+          <div className="hero-art" aria-label="Urban Sync animated brand identity">
+            <div className="hero-brand-stage">
+              <span className="hero-brand-orbit hero-brand-orbit-one" aria-hidden="true"></span>
+              <span className="hero-brand-orbit hero-brand-orbit-two" aria-hidden="true"></span>
+              <div className="hero-symbol-stage">
+                <Image
+                  src="/brand/04-sunset-cloud-gradient.jpg"
+                  alt="Urban Sync's approved interlocking gradient symbol"
+                  width={1600}
+                  height={1200}
+                  priority
+                  sizes="(max-width: 760px) 78vw, min(38vw, 430px)"
+                  className="hero-mark"
+                />
+              </div>
+              <div className="hero-wordmark"><span>URBAN SYNC</span></div>
+              <p className="hero-brand-caption">Create · Design · Grow</p>
+              <span className="hero-brand-index">INDEPENDENT CREATIVE STUDIO</span>
             </div>
-            <span className="art-side-note">Create · Design · Grow</span>
           </div>
         </section>
 
         <div className="service-ribbon" aria-label="Studio capabilities">
           <div className="page-wrap ribbon-inner">
-            <span>Brand</span><i>✳</i><span>Digital</span><i>✳</i><span>Web</span><i>✳</i><span>Stories</span><i>✳</i><span>Growth</span>
+            <span>Brand</span><b className="ribbon-diamond" aria-hidden="true">◇</b><span>Digital</span><b className="ribbon-diamond" aria-hidden="true">◇</b><span>Web</span><b className="ribbon-diamond" aria-hidden="true">◇</b><span>Stories</span><b className="ribbon-diamond" aria-hidden="true">◇</b><span>Growth</span>
           </div>
         </div>
       </div>
 
-      <section className="intro-section page-wrap" id="studio">
+      <section className="intro-section page-wrap" id="studio" data-reveal>
         <div className="section-kicker">
           <span className="section-index">01 / THE STUDIO</span>
           <span className="eyebrow-line"></span>
@@ -130,18 +108,18 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="manifesto">
+      <section className="manifesto" data-reveal>
         <div className="page-wrap manifesto-inner">
           <p className="section-index">02 / OUR POINT OF VIEW</p>
           <h2>Clarity in strategy.<br /><em>Character</em> in design.<br />Care in every detail.</h2>
           <div className="manifesto-bottom">
             <p>Not more noise. More meaning.<br />Not just made. Made with intention.</p>
-            <span className="manifesto-mark">✳</span>
+            <span className="manifesto-mark" aria-hidden="true">◇</span>
           </div>
         </div>
       </section>
 
-      <section className="services-section page-wrap" id="services">
+      <section className="services-section page-wrap" id="services" data-reveal>
         <div className="section-heading">
           <div>
             <p className="section-index">03 / WHAT WE DO</p>
@@ -149,31 +127,17 @@ export default function Home() {
           </div>
           <p className="section-description">The right mix of creative and digital services, shaped around the work your business needs.</p>
         </div>
-        <div className="services-list">
-          {services.map((service) => (
-            <article className="service-row" key={service.number}>
-              <span className="service-number">{service.number}</span>
-              <div className="service-content">
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <ul aria-label={service.title + " deliverables"}>
-                  {service.details.map((detail) => <li key={detail}>{detail}</li>)}
-                </ul>
-              </div>
-              <a className="service-arrow" href="#contact" aria-label={"Enquire about " + service.title}>↗</a>
-            </article>
-          ))}
-        </div>
+        <ServicesGrid />
       </section>
 
-      <section className="explorations-section" id="explorations">
+      <section className="explorations-section" id="explorations" data-reveal>
         <div className="page-wrap">
           <div className="section-heading exploration-heading">
             <div>
-              <p className="section-index">04 / IN THE STUDIO</p>
-              <h2>Ideas in <em>form.</em></h2>
+              <p className="section-index">04 / STUDIO EXPLORATIONS</p>
+              <h2>Ideas in <em>motion.</em></h2>
             </div>
-            <p className="section-description">A few visual studies that reflect our love for shape, typography and a clear point of view.</p>
+            <p className="section-description">Self-initiated visual concepts showing how we explore identity, digital experiences and campaign ideas. These are creative studies, not completed client commissions.</p>
           </div>
           <div className="exploration-grid">
             <article className="study study-one">
@@ -205,11 +169,11 @@ export default function Home() {
               <div className="study-caption"><span>Campaigns that stay with you</span><span>Visual study 03</span></div>
             </article>
           </div>
-          <p className="study-disclaimer">These are original studio concept studies, not completed client commissions or case studies.</p>
+          <p className="study-disclaimer">Concept explorations by Urban Sync · Not client projects or commissioned case studies.</p>
         </div>
       </section>
 
-      <section className="approach-section page-wrap">
+      <section className="approach-section page-wrap" data-reveal>
         <div className="section-heading">
           <div>
             <p className="section-index">05 / HOW WE WORK</p>
@@ -224,13 +188,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="contact-section" id="contact">
+      <section className="contact-section" id="contact" data-reveal>
         <div className="page-wrap contact-inner">
           <div className="contact-copy">
             <p className="section-index">06 / YOUR NEXT CHAPTER</p>
             <h2>Let's make<br />something <em>matter.</em></h2>
             <p>Bring us a starting point, a big question or a half-formed idea. We'll help you give it shape.</p>
-            <div className="contact-aside"><span className="contact-star">✳</span><span>Tell us what you're imagining.<br />We'll take it from there.</span></div>
+            <div className="contact-aside"><span className="contact-star" aria-hidden="true">◇</span><span>Tell us what you're imagining.<br />We'll take it from there.</span></div>
           </div>
           <div className="contact-form-wrap">
             <p className="form-heading">Start with a hello.</p>
@@ -242,13 +206,18 @@ export default function Home() {
       <footer className="site-footer">
         <div className="page-wrap footer-top">
           <div><Brand footer /><p className="footer-tagline">Create · Design · Grow</p></div>
-          <a className="back-top" href="#top">Back to the top ↑</a>
+          <div className="footer-socials">
+            <a href="https://www.instagram.com/urban.sync_/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a href="https://wa.me/918075641889?text=Hi%20Urban%20Sync%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+            <a className="back-top" href="#top">Back to the top ↑</a>
+          </div>
         </div>
         <div className="page-wrap footer-bottom">
           <span>© {new Date().getFullYear()} Urban Sync. All rights reserved.</span>
           <span>Independent creative studio · India</span>
         </div>
       </footer>
+      <FloatingContact />
     </main>
   );
 }
