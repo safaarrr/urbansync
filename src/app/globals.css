@@ -394,7 +394,6 @@ button, a, input, textarea, select, summary { -webkit-tap-highlight-color: trans
 
 
 /* Urban Sync motion and interaction system */
-.logo-filter-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .brand-symbol {
   filter: url(#urban-sync-logo-alpha);
   mix-blend-mode: multiply;
