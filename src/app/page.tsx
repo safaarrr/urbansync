@@ -48,10 +48,9 @@ function Brand({ footer = false }: { footer?: boolean }) {
       <Image
         src="/brand/urban-sync-symbol.webp"
         alt=""
-        width={985}
-        height={805}
+        width={520}
+        height={421}
         sizes="52px"
-        priority={!footer}
         className="brand-symbol"
       />
       <span>URBAN SYNC</span>
@@ -94,8 +93,8 @@ export default function Home() {
               <Image
                 src="/brand/urban-sync-symbol.webp"
                 alt="Urban Sync's approved interlocking gradient symbol"
-                width={985}
-                height={805}
+                width={520}
+                height={421}
                 priority
                 sizes="(max-width: 760px) calc(100vw - 50px), min(48vw, 560px)"
                 className="hero-mark"
