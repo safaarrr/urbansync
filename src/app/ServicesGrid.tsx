@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 const services = [
   {
@@ -113,7 +113,7 @@ export default function ServicesGrid() {
             className="service-card"
             key={service.number}
             data-reveal
-            style={{ "--reveal-delay": index * 90 + "ms" } as React.CSSProperties}
+            style={{ "--reveal-delay": index * 90 + "ms" } as CSSProperties}
             onClick={() => setActiveIndex(index)}
             aria-haspopup="dialog"
             aria-expanded={activeIndex === index}
