@@ -30,7 +30,8 @@ export const metadata: Metadata = {
     "Urban Sync is an independent creative studio bringing together website development, web applications, branding, video production and digital marketing.",
   applicationName: "Urban Sync",
   icons: {
-    icon: "/icon.svg"
+    icon: [{ url: "/icon.webp", type: "image/webp" }],
+    apple: [{ url: "/icon.webp", type: "image/webp" }]
   },
   openGraph: {
     title: "Urban Sync — Creative Thinking. Thoughtful Design.",
