@@ -3,13 +3,12 @@ import ContactForm from "./ContactForm";
 import MobileNav from "./MobileNav";
 import ServicesGrid from "./ServicesGrid";
 import ScrollRevealObserver from "./ScrollRevealObserver";
-import LogoFilter from "./LogoFilter";
 import FloatingContact from "./FloatingContact";
 
 const navItems = [
   ["Studio", "#studio"],
   ["Services", "#services"],
-  ["Explorations", "#explorations"],
+  ["Why Urban Sync", "#why-us"],
   ["Contact", "#contact"]
 ];
 
@@ -17,10 +16,10 @@ function Brand({ footer = false }: { footer?: boolean }) {
   return (
     <a className="brand-lockup" href="#top" aria-label="Urban Sync — home">
       <Image
-        src="/brand/04-sunset-cloud-gradient.jpg"
+        src="/brand/Interlocking Gradient Swooshes Logo.png"
         alt=""
-        width={1600}
-        height={1200}
+        width={1536}
+        height={1024}
         sizes="52px"
         className="brand-symbol"
       />
@@ -32,8 +31,7 @@ function Brand({ footer = false }: { footer?: boolean }) {
 export default function Home() {
   return (
     <main id="top">
-      <LogoFilter />
-      <ScrollRevealObserver />
+            <ScrollRevealObserver />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="top-shell">
         <header className="site-header page-wrap">
@@ -68,10 +66,10 @@ export default function Home() {
               <span className="hero-brand-orbit hero-brand-orbit-two" aria-hidden="true"></span>
               <div className="hero-symbol-stage">
                 <Image
-                  src="/brand/04-sunset-cloud-gradient.jpg"
+                  src="/brand/Interlocking Gradient Swooshes Logo.png"
                   alt="Urban Sync's approved interlocking gradient symbol"
-                  width={1600}
-                  height={1200}
+                  width={1536}
+                  height={1024}
                   priority
                   sizes="(max-width: 760px) 78vw, min(38vw, 430px)"
                   className="hero-mark"
@@ -130,46 +128,41 @@ export default function Home() {
         <ServicesGrid />
       </section>
 
-      <section className="explorations-section" id="explorations" data-reveal>
+      <section className="why-us-section" id="why-us" data-reveal>
         <div className="page-wrap">
-          <div className="section-heading exploration-heading">
+          <div className="section-heading why-us-heading">
             <div>
-              <p className="section-index">04 / STUDIO EXPLORATIONS</p>
-              <h2>Ideas in <em>motion.</em></h2>
+              <p className="section-index">04 / WHY URBAN SYNC</p>
+              <h2>Good work starts<br />with <em>the right fit.</em></h2>
             </div>
-            <p className="section-description">Self-initiated visual concepts showing how we explore identity, digital experiences and campaign ideas. These are creative studies, not completed client commissions.</p>
+            <p className="section-description">A thoughtful creative partner for businesses that want their digital presence to feel clear, distinctive and connected.</p>
           </div>
-          <div className="exploration-grid">
-            <article className="study study-one">
-              <div className="study-art study-art-one">
-                <span className="study-index">STUDY 01 — IDENTITY</span>
-                <div className="study-symbol">U<span>↗</span>S</div>
-                <span className="study-label">Form / Feeling / Focus</span>
-              </div>
-              <div className="study-caption"><span>Colour, form &amp; feeling</span><span>Visual study 01</span></div>
+          <div className="why-us-grid">
+            <article className="why-us-card">
+              <span className="why-us-number">01</span>
+              <span className="why-us-symbol" aria-hidden="true">◇</span>
+              <h3>Thoughtful by design</h3>
+              <p>We give every decision a purpose, bringing clarity and character to the details people notice.</p>
             </article>
-            <article className="study study-two">
-              <div className="study-art study-art-two">
-                <span className="study-index">STUDY 02 — DIGITAL</span>
-                <div className="mini-window">
-                  <div className="mini-window-bar"><i></i><i></i><i></i><span>AN EXPERIENCE, IN SYNC</span></div>
-                  <div className="mini-window-body"><b>Space to<br /><em>think</em> clearly.</b><div className="mini-window-shape"></div></div>
-                </div>
-                <span className="study-label">Interface / Rhythm / Ease</span>
-              </div>
-              <div className="study-caption"><span>A digital home with a point of view</span><span>Visual study 02</span></div>
+            <article className="why-us-card">
+              <span className="why-us-number">02</span>
+              <span className="why-us-symbol" aria-hidden="true">↗</span>
+              <h3>Shaped around you</h3>
+              <p>We start with your goals, your audience and what makes your business different.</p>
             </article>
-            <article className="study study-three">
-              <div className="study-art study-art-three">
-                <span className="study-index">STUDY 03 — CAMPAIGN</span>
-                <div className="campaign-type">BE<br /><em>noticed.</em></div>
-                <div className="campaign-disc"></div>
-                <span className="study-label">Message / Motion / Memory</span>
-              </div>
-              <div className="study-caption"><span>Campaigns that stay with you</span><span>Visual study 03</span></div>
+            <article className="why-us-card">
+              <span className="why-us-number">03</span>
+              <span className="why-us-symbol" aria-hidden="true">⌘</span>
+              <h3>Creative meets digital</h3>
+              <p>Brand identity, websites and content work better when they feel part of the same story.</p>
+            </article>
+            <article className="why-us-card">
+              <span className="why-us-number">04</span>
+              <span className="why-us-symbol" aria-hidden="true">＋</span>
+              <h3>Clear at every step</h3>
+              <p>Open communication and considered feedback keep the process focused from first idea to final handover.</p>
             </article>
           </div>
-          <p className="study-disclaimer">Concept explorations by Urban Sync · Not client projects or commissioned case studies.</p>
         </div>
       </section>
 
