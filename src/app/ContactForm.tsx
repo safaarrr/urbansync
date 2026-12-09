@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 
 const initialForm = {
   name: "",
@@ -13,7 +13,7 @@ export default function ContactForm() {
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState("");
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const enquiry = [
       "URBAN SYNC — PROJECT ENQUIRY",

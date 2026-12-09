@@ -45,10 +45,10 @@ function Brand({ footer = false }: { footer?: boolean }) {
   return (
     <a className="brand-lockup" href="#top" aria-label="Urban Sync — home">
       <Image
-        src="/brand/urban-sync-mark.webp"
+        src="/brand/urban-sync-symbol.webp"
         alt=""
-        width={58}
-        height={44}
+        width={44}
+        height={33}
         priority={!footer}
         className="brand-symbol"
       />
