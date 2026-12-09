@@ -1141,11 +1141,6 @@ button, a, input, textarea, select, summary { -webkit-tap-highlight-color: trans
   .hero::after { animation: reference-orb-drift-reverse 17s ease-in-out infinite alternate; }
   .hero-brand-orbit-one { animation: reference-orbit-spin 34s linear infinite; }
   .hero-brand-orbit-two { animation: reference-orbit-spin 43s linear infinite reverse; }
-  .service-card { animation: reference-card-rise .75s cubic-bezier(.2,.8,.2,1) both; }
-  .service-card:nth-child(2) { animation-delay: .08s; }
-  .service-card:nth-child(3) { animation-delay: .16s; }
-  .service-card:nth-child(4) { animation-delay: .24s; }
-  .service-card:nth-child(5) { animation-delay: .32s; }
   .service-preview-website .preview-browser { animation: preview-browser-float 5s ease-in-out infinite alternate; }
   @keyframes brand-mark-arrive {
     from { opacity: 0; transform: translateY(-15px) rotate(-80deg) scale(.72); }
@@ -1167,7 +1162,6 @@ button, a, input, textarea, select, summary { -webkit-tap-highlight-color: trans
   @keyframes reference-orb-drift { from { transform: translate3d(-20px,12px,0) scale(.9); } to { transform: translate3d(26px,-18px,0) scale(1.13); } }
   @keyframes reference-orb-drift-reverse { from { transform: translate3d(18px,-10px,0) scale(1.08); } to { transform: translate3d(-24px,16px,0) scale(.92); } }
   @keyframes reference-orbit-spin { from { transform: rotate(0deg) scale(.96); } to { transform: rotate(360deg) scale(1.04); } }
-  @keyframes reference-card-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes preview-browser-float { from { transform: translateY(-3px) rotate(-2deg); } to { transform: translateY(4px) rotate(1deg); } }
   @keyframes preview-line-type { 0%,100% { transform: scaleX(.66); opacity: .65; } 50% { transform: scaleX(1); opacity: 1; } }
   @keyframes preview-pulse { from { transform: scale(.82); opacity: .45; } to { transform: scale(1.08); opacity: .9; } }
