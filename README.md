@@ -23,16 +23,16 @@ npm run dev
 | Sunset Pink | `#FFB68C` |
 | Soft Cream | `#FFF8F3` |
 
-The approved Urban Sync symbol is stored at `public/brand/04-sunset-cloud-gradient.jpg`.
+The approved transparent Urban Sync symbol is stored at `public/brand/Interlocking Gradient Swooshes Logo.png`.
 
 ## Website contents
 - Studio introduction and positioning
 - Five confirmed service areas
-- Studio visual explorations (clearly identified as concepts, not client case studies)
+- Why Urban Sync values section (no fabricated customer claims or testimonials)
 - A simple three-stage working approach
-- Responsive project-enquiry form
+- Responsive project-enquiry form that opens a prefilled WhatsApp message
 
 ## Before launch
-The enquiry form currently formats and copies a ready-to-send message to the visitor's clipboard. Connect a mail provider, CRM or server endpoint before treating it as a live submission form. Add verified social profile URLs and real project case studies when those are ready.
+The enquiry form opens WhatsApp with a prefilled message; the visitor must review and tap Send. Social links currently point to the supplied Urban Sync Instagram profile and WhatsApp number.
 
 No client names, testimonials, performance metrics or contact details have been invented.
