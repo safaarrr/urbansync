@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 const items = [
   ["Studio", "#studio"],
   ["Services", "#services"],
-  ["Explorations", "#explorations"],
+  ["Why Urban Sync", "#why-us"],
   ["Contact", "#contact"],
   ["Start a project ↗", "#contact"],
   ["Instagram ↗", "https://www.instagram.com/urban.sync_"],
