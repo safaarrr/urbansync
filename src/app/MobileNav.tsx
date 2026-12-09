@@ -7,7 +7,9 @@ const items = [
   ["Services", "#services"],
   ["Explorations", "#explorations"],
   ["Contact", "#contact"],
-  ["Start a project ↗", "#contact"]
+  ["Start a project ↗", "#contact"],
+  ["Instagram ↗", "https://www.instagram.com/urban.sync_"],
+  ["WhatsApp ↗", "https://wa.me/918075641889"]
 ] as const;
 
 export default function MobileNav() {
@@ -51,6 +53,8 @@ export default function MobileNav() {
           <a
             href={href}
             key={`${href}-${index}`}
+            target={href.startsWith("http") ? "_blank" : undefined}
+            rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
             onClick={() => setOpen(false)}
           >
             {label}
