@@ -13,7 +13,7 @@ export default function Footer() {
         </div>
         <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
           {nav.map((n) => (
-            <TransitionLink key={n.href} href={n.href} label={n.label} className="text-cream/80 transition hover:text-peach">{n.label}</TransitionLink>
+            <TransitionLink key={n.href} href={n.href} className="text-cream/80 transition hover:text-peach">{n.label}</TransitionLink>
           ))}
         </nav>
       </div>
