@@ -12,3 +12,6 @@ body { background: #FFF8F0; color: #2A1840; -webkit-font-smoothing: antialiased;
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { animation: marquee 28s linear infinite; }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+.has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
+.has-cursor input, .has-cursor textarea { cursor: text; }
