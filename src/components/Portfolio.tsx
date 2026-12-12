@@ -21,7 +21,7 @@ function DeskCard({ p, i, x, m }: { p: Project; i: number; x: MotionValue<number
   const y = useTransform(d, (v) => Math.abs(v) * 40);
   return (
     <motion.div style={{ rotateY, scale, y, width: m.w, transformPerspective: 1100 }} className="shrink-0 will-change-transform">
-      <TransitionLink href={`/work/${p.slug}`} label={p.name} className="group block">
+      <TransitionLink href={`/work/${p.slug}`} className="group block">
         <ProjectMedia p={p} />
         <div className="mt-5 flex items-baseline justify-between gap-4">
           <h3 className="font-display text-3xl font-bold">{p.name}</h3>
@@ -120,7 +120,7 @@ function Mobile() {
       <div ref={scroller} onScroll={onScroll}
         className={`no-scrollbar mt-8 flex scroll-pl-6 gap-4 overflow-x-auto overscroll-x-contain px-6 pb-2 ${snap ? "snap-x snap-mandatory" : ""}`}>
         {projects.map((p) => (
-          <TransitionLink key={p.slug} href={`/work/${p.slug}`} label={p.name} className="group block w-[78vw] shrink-0 snap-start">
+          <TransitionLink key={p.slug} href={`/work/${p.slug}`} className="group block w-[78vw] shrink-0 snap-start">
             <ProjectMedia p={p} />
             <h3 className="mt-4 font-display text-2xl font-bold">{p.name}</h3>
             <p className="text-ink/60">{p.type}</p>
