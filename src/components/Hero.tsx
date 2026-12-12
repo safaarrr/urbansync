@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDownRight } from "lucide-react";
 import { useRef } from "react";
 import { LogoMark } from "./Logo";
+import { TransitionLink } from "./PageTransition";
 import Magnetic from "./ui/Magnetic";
 import { services } from "@/data/site";
 export default function Hero() {
@@ -13,9 +14,9 @@ export default function Hero() {
   const textY = useTransform(scrollYProgress, [0, 1], [0, -60]);
   const items = [...services, ...services];
   return (
-    <section id="top" ref={ref} className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-gradient-to-b from-cream via-cream to-haze pt-28">
-      <motion.div aria-hidden className="absolute -left-32 top-10 h-96 w-96 rounded-full bg-violet/30 blur-3xl" animate={{ x: [0, 80, 0], y: [0, 50, 0] }} transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }} />
-      <motion.div aria-hidden className="absolute -right-24 bottom-24 h-[28rem] w-[28rem] rounded-full bg-peach/50 blur-3xl" animate={{ x: [0, -70, 0], y: [0, -40, 0] }} transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }} />
+    <section id="top" ref={ref} className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-gradient-to-b from-cream via-cream to-haze pt-28">
+      <motion.div aria-hidden className="absolute -left-32 top-10 h-56 w-56 rounded-full bg-violet/30 blur-3xl md:h-96 md:w-96" animate={{ x: [0, 80, 0], y: [0, 50, 0] }} transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }} />
+      <motion.div aria-hidden className="absolute -right-24 bottom-24 h-72 w-72 rounded-full bg-peach/50 blur-3xl md:h-[28rem] md:w-[28rem]" animate={{ x: [0, -70, 0], y: [0, -40, 0] }} transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }} />
       <motion.div aria-hidden className="absolute left-1/2 top-1/3 h-72 w-72 rounded-full bg-rose/30 blur-3xl" animate={{ scale: [1, 1.3, 1] }} transition={{ duration: 10, repeat: Infinity }} />
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-6 md:grid-cols-[1.3fr_1fr]">
         <motion.div style={{ y: textY }}>
@@ -31,13 +32,13 @@ export default function Hero() {
             Urban Sync designs and builds websites, apps, brands and video for businesses that want to be remembered.
           </motion.p>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.8 }} className="mt-9 flex flex-wrap gap-4">
-            <Magnetic><a href="#contact" className="grad-bg inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-medium text-white shadow-lg shadow-rose/30 transition active:scale-95">Start a project</a></Magnetic>
-            <Magnetic><a href="#work" className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-7 py-3.5 font-medium transition hover:border-ink hover:bg-ink hover:text-cream">See our work <ArrowDownRight size={18} /></a></Magnetic>
+            <Magnetic><TransitionLink href="/#contact" label="Contact" className="grad-bg inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-medium text-white shadow-lg shadow-rose/30 transition active:scale-95">Start a project</TransitionLink></Magnetic>
+            <Magnetic><TransitionLink href="/#work" label="Work" className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-7 py-3.5 font-medium transition hover:border-ink hover:bg-ink hover:text-cream">See our work <ArrowDownRight size={18} /></TransitionLink></Magnetic>
           </motion.div>
         </motion.div>
-        <motion.div style={{ rotate, y }} className="justify-self-center">
+        <motion.div style={{ rotate, y }} className="order-first justify-self-center md:order-none">
           <motion.div animate={{ y: [0, -16, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>
-            <LogoMark className="w-64 drop-shadow-2xl md:w-96" />
+            <LogoMark className="w-40 drop-shadow-2xl sm:w-56 md:w-96" />
           </motion.div>
         </motion.div>
       </div>
