@@ -6,7 +6,9 @@ import Link from "next/link";
 import { LogoMark } from "./Logo";
 
 const ease = [0.76, 0, 0.24, 1] as const;
-const Ctx = createContext<(href: string) => void>(() => {});
+const Ctx = createContext<(href: string, label?: string) => void>(() => {});
+
+export const useShutter = () => useContext(Ctx);
 
 export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
@@ -14,7 +16,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const curtain = useAnimation();
   const busy = useRef(false);
 
-  const go = async (href: string) => {
+  const go = async (href: string, _label?: string) => {
     if (busy.current || href === pathname) return;
     busy.current = true;
     await curtain.start({ y: "0%", transition: { duration: 0.6, ease } });
