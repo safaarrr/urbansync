@@ -1,8 +1,8 @@
 import { Globe, AppWindow, Palette, Clapperboard, Megaphone, type LucideIcon } from "lucide-react";
 
 export const nav = [
-  { label: "About", href: "#about" }, { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" }, { label: "Process", href: "#process" }, { label: "Contact", href: "#contact" },
+  { label: "About", href: "/#about" }, { label: "Services", href: "/#services" },
+  { label: "Work", href: "/#work" }, { label: "Process", href: "/#process" }, { label: "Contact", href: "/#contact" },
 ];
 export type Service = { title: string; text: string; icon: LucideIcon };
 export const services: Service[] = [
@@ -12,11 +12,16 @@ export const services: Service[] = [
   { title: "Video Production & Editing", text: "Reels, ads and brand films, from script and shoot to final cut.", icon: Clapperboard },
   { title: "Digital Marketing", text: "Social, search and campaigns that bring the right people to your door.", icon: Megaphone },
 ];
-export const projects = [
-  { name: "Bloom Atelier", type: "Branding · Website", from: "#7F5BB5", to: "#F08C9B" },
-  { name: "Northline Logistics", type: "Web application", from: "#2A1840", to: "#7F5BB5" },
-  { name: "Saffron & Co.", type: "Video · Social", from: "#F08C9B", to: "#FBB291" },
-  { name: "Orbit Fitness", type: "Website · Marketing", from: "#7F5BB5", to: "#FBB291" },
+export type Project = {
+  slug: string; name: string; type: string; from: string; to: string;
+  image?: string; // file in public/images
+  video?: string; // optional hover loop, file in public/videos
+};
+export const projects: Project[] = [
+  { slug: "bloom-atelier", name: "Bloom Atelier", type: "Branding · Website", from: "#7F5BB5", to: "#F08C9B", image: "/images/bloom-atelier.jpg" },
+  { slug: "northline-logistics", name: "Northline Logistics", type: "Web application", from: "#2A1840", to: "#7F5BB5", image: "/images/northline.jpg" },
+  { slug: "saffron-and-co", name: "Saffron & Co.", type: "Video · Social", from: "#F08C9B", to: "#FBB291", image: "/images/saffron.jpg", video: "/videos/saffron.mp4" },
+  { slug: "orbit-fitness", name: "Orbit Fitness", type: "Website · Marketing", from: "#7F5BB5", to: "#FBB291", image: "/images/orbit.jpg" },
 ];
 export const process = [
   { title: "Listen", text: "We learn your business, your customers and what success looks like." },
