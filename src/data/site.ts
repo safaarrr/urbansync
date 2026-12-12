@@ -18,10 +18,12 @@ export type Project = {
   video?: string; // optional hover loop, file in public/videos
 };
 export const projects: Project[] = [
-  { slug: "bloom-atelier", name: "Bloom Atelier", type: "Branding · Website", from: "#7F5BB5", to: "#F08C9B", image: "/images/bloom-atelier.jpg" },
-  { slug: "northline-logistics", name: "Northline Logistics", type: "Web application", from: "#2A1840", to: "#7F5BB5", image: "/images/northline.jpg" },
-  { slug: "saffron-and-co", name: "Saffron & Co.", type: "Video · Social", from: "#F08C9B", to: "#FBB291", image: "/images/saffron.jpg", video: "/videos/saffron.mp4" },
-  { slug: "orbit-fitness", name: "Orbit Fitness", type: "Website · Marketing", from: "#7F5BB5", to: "#FBB291", image: "/images/orbit.jpg" },
+  { slug: "restaurant-reel", name: "Restaurant reel", type: "Videography and editing", from: "#FF5FA2", to: "#7B4DFF" },
+  { slug: "festival-offer-poster", name: "Festival offer poster", type: "Poster design", from: "#FFD3B0", to: "#FFB27A" },
+  { slug: "shop-launch-greeting", name: "Shop launch greeting", type: "WhatsApp animation", from: "#0e2f2b", to: "#14533f" },
+  { slug: "fitness-creator-reels", name: "Fitness creator reels", type: "Video editing", from: "#14101F", to: "#2a2144" },
+  { slug: "cafe-menu-website", name: "Cafe menu website", type: "Website development", from: "#7B4DFF", to: "#FFB27A" },
+  { slug: "podcast-episode", name: "Podcast episode", type: "Audio and video editing", from: "#2a1659", to: "#7B4DFF" },
 ];
 export const process = [
   { title: "Listen", text: "We learn your business, your customers and what success looks like." },

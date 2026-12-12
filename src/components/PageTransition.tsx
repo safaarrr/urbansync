@@ -1,71 +1,69 @@
 "use client";
-import { createContext, useContext, useEffect, useRef, type ComponentProps, type ReactNode } from "react";
-import { motion, useAnimation } from "framer-motion";
+import { createContext, useContext, useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
-import { LogoMark } from "./Logo";
 
-const ease = [0.76, 0, 0.24, 1] as const;
 const Ctx = createContext<(href: string, label?: string) => void>(() => {});
-
 export const useShutter = () => useContext(Ctx);
+
+const NAMES: Record<string, string> = { top: "Home", about: "About us", services: "Our services", work: "Our work", process: "How we work", contact: "Contact us" };
+
+function jump(hash: string) {
+  const el = hash ? document.getElementById(hash) : null;
+  const top = el ? el.getBoundingClientRect().top + window.scrollY : 0;
+  window.scrollTo({ top, behavior: "instant" as ScrollBehavior });
+}
 
 export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const curtain = useAnimation();
   const busy = useRef(false);
-  const pendingHash = useRef<string | null>(null);
+  const pending = useRef<string | null>(null);
+  const [run, setRun] = useState({ n: 0, on: false, label: "" });
 
-  const go = async (href: string, _label?: string) => {
+  const go = (href: string, text?: string) => {
     if (busy.current) return;
-    const [pathPart, hashPart] = href.split("#");
-    const targetPath = pathPart || pathname;
-    if (targetPath === pathname) {
-      if (hashPart) document.getElementById(hashPart)?.scrollIntoView({ behavior: "smooth" });
-      else window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
+    const [rawPath, hash = ""] = href.split("#");
+    const path = rawPath || pathname;
+    const same = path === pathname;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) { if (same) jump(hash); else { pending.current = hash; router.push(path); } return; }
+
     busy.current = true;
-    pendingHash.current = hashPart || null;
-    await curtain.start({ y: "0%", transition: { duration: 0.6, ease } });
-    router.push(targetPath + (hashPart ? `#${hashPart}` : ""));
+    setRun((r) => ({ n: r.n + 1, on: true, label: text || NAMES[hash || "top"] || "" }));
+    setTimeout(() => {
+      if (same) jump(hash);
+      else { pending.current = hash; router.push(path); }
+    }, 480);
+    setTimeout(() => { setRun((r) => ({ ...r, on: false })); busy.current = false; }, 1500);
   };
 
   useEffect(() => {
-    if (!busy.current) return;
-    (async () => {
-      window.scrollTo(0, 0);
-      if (pendingHash.current) {
-        const hash = pendingHash.current;
-        pendingHash.current = null;
-        requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" })));
-      }
-      await curtain.start({ y: "-100%", transition: { duration: 0.7, ease, delay: 0.15 } });
-      curtain.set({ y: "100%" });
-      busy.current = false;
-    })();
-  }, [pathname, curtain]);
+    if (pending.current === null) return;
+    const h = pending.current;
+    pending.current = null;
+    requestAnimationFrame(() => jump(h));
+  }, [pathname]);
 
   return (
     <Ctx.Provider value={go}>
       {children}
-      <motion.div aria-hidden initial={{ y: "100%" }} animate={curtain}
-        className="pointer-events-none fixed inset-0 z-[90] grid place-items-center bg-ink">
-        <LogoMark className="h-20 w-auto" />
-      </motion.div>
+      <div key={"b" + run.n} className={`pt2${run.on ? " go" : ""}`} aria-hidden="true" />
+      <div key={"a" + run.n} className={`pt${run.on ? " go" : ""}`} aria-hidden="true"><span className="ptl">{run.label}</span></div>
     </Ctx.Provider>
   );
 }
 
-export function TransitionLink({ href, children, ...rest }: Omit<ComponentProps<typeof Link>, "href"> & { href: string }) {
-  const go = useContext(Ctx);
+export function TransitionLink({
+  href, label, children, ...rest
+}: Omit<ComponentProps<typeof Link>, "href"> & { href: string; label?: string }) {
+  const go = useShutter();
   return (
     <Link href={href} {...rest}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
-        go(href);
+        go(href, label);
       }}>
       {children}
     </Link>
