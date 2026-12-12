@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { PageTransitionProvider } from "@/components/PageTransition";
 export const metadata: Metadata = {
   title: "Urban Sync — Websites, brands and video that move",
   description: "Urban Sync is a creative digital studio: websites, web apps, branding, video and marketing.",
@@ -14,7 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
       </head>
-      <body className="font-sans">{children}</body>
+      <body className="font-sans"><PageTransitionProvider>{children}</PageTransitionProvider></body>
     </html>
   );
 }
