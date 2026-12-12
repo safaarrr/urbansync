@@ -13,7 +13,7 @@ type M = { w: number; gap: number; pad: number; dist: number };
 function DeskCard({ p, i, x, m }: { p: Project; i: number; x: MotionValue<number>; m: M }) {
   const d = useTransform(x, (v) => {
     const c = m.pad + i * (m.w + m.gap) + m.w / 2 + v;
-    const half = window.innerWidth / 2;
+    const half = (m.pad * 2 + m.w) / 2;
     return Math.max(-1, Math.min(1, (c - half) / half));
   });
   const rotateY = useTransform(d, (v) => v * -28);
