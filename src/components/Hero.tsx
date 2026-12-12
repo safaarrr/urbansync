@@ -32,8 +32,8 @@ export default function Hero() {
             Urban Sync designs and builds websites, apps, brands and video for businesses that want to be remembered.
           </motion.p>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.8 }} className="mt-9 flex flex-wrap gap-4">
-            <Magnetic><TransitionLink href="/#contact" label="Contact" className="grad-bg inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-medium text-white shadow-lg shadow-rose/30 transition active:scale-95">Start a project</TransitionLink></Magnetic>
-            <Magnetic><TransitionLink href="/#work" label="Work" className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-7 py-3.5 font-medium transition hover:border-ink hover:bg-ink hover:text-cream">See our work <ArrowDownRight size={18} /></TransitionLink></Magnetic>
+            <Magnetic><TransitionLink href="/#contact" className="grad-bg inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-medium text-white shadow-lg shadow-rose/30 transition active:scale-95">Start a project</TransitionLink></Magnetic>
+            <Magnetic><TransitionLink href="/#work" className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-7 py-3.5 font-medium transition hover:border-ink hover:bg-ink hover:text-cream">See our work <ArrowDownRight size={18} /></TransitionLink></Magnetic>
           </motion.div>
         </motion.div>
         <motion.div style={{ rotate, y }} className="order-first justify-self-center md:order-none">
