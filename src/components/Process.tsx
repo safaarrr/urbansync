@@ -8,7 +8,7 @@ export default function Process() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
   const h = useSpring(scrollYProgress, { stiffness: 90, damping: 20 });
   return (
-    <section id="process" className="bg-haze/60 py-28">
+    <section id="process" className="bg-white/30 py-28">
       <div className="mx-auto max-w-4xl px-6">
         <h2 className="font-display text-4xl font-bold md:text-6xl"><SplitText text="How a project flows" /></h2>
         <div ref={ref} className="relative mt-16 pl-10 md:pl-16">
