@@ -14,9 +14,9 @@ export default function Hero() {
   const textY = useTransform(scrollYProgress, [0, 1], [0, -60]);
   const items = [...services, ...services];
   return (
-    <section id="top" ref={ref} className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-gradient-to-b from-cream via-cream to-haze pt-28">
-      <motion.div aria-hidden className="absolute -left-32 top-10 h-56 w-56 rounded-full bg-violet/30 blur-3xl md:h-96 md:w-96" animate={{ x: [0, 80, 0], y: [0, 50, 0] }} transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }} />
-      <motion.div aria-hidden className="absolute -right-24 bottom-24 h-72 w-72 rounded-full bg-peach/50 blur-3xl md:h-[28rem] md:w-[28rem]" animate={{ x: [0, -70, 0], y: [0, -40, 0] }} transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }} />
+    <section id="top" ref={ref} className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pt-28">
+      <motion.div aria-hidden className="absolute -left-32 top-10 hidden h-96 w-96 transform-gpu rounded-full bg-violet/30 blur-3xl will-change-transform md:block" animate={{ x: [0, 80, 0], y: [0, 50, 0] }} transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }} />
+      <motion.div aria-hidden className="absolute -right-24 bottom-24 hidden h-[28rem] w-[28rem] transform-gpu rounded-full bg-peach/50 blur-3xl will-change-transform md:block" animate={{ x: [0, -70, 0], y: [0, -40, 0] }} transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }} />
       <motion.div aria-hidden className="absolute left-1/2 top-1/3 h-72 w-72 rounded-full bg-rose/30 blur-3xl" animate={{ scale: [1, 1.3, 1] }} transition={{ duration: 10, repeat: Infinity }} />
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-6 md:grid-cols-[1.3fr_1fr]">
         <motion.div style={{ y: textY }}>
