@@ -7,7 +7,7 @@ import { useShutter } from "./PageTransition";
 export default function Services() {
   const go = useShutter();
   return (
-    <section id="services" className="bg-haze/60 py-28">
+    <section id="services" className="bg-white/30 py-28">
       <div className="mx-auto max-w-6xl px-6">
         <h2 className="font-display text-4xl font-bold md:text-6xl"><SplitText text="What we make" /></h2>
         <div className="mt-12 divide-y divide-ink/10 border-y border-ink/10">
