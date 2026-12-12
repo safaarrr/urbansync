@@ -1,21 +1,35 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-html { scroll-behavior: smooth; }
-body { background: #FFF8F0; color: #2A1840; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+html { scroll-behavior: smooth; background: #FFF8F0; -webkit-text-size-adjust: 100%; }
+body { background: transparent; color: #2A1840; -webkit-font-smoothing: antialiased; overflow-x: hidden; overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
 ::selection { background: #F08C9B; color: #fff; }
 :focus-visible { outline: 2px solid #7F5BB5; outline-offset: 3px; border-radius: 6px; }
+
 .grad-text { background: linear-gradient(90deg,#7F5BB5,#F08C9B 55%,#FBB291); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .grad-bg { background: linear-gradient(90deg,#7F5BB5,#F08C9B 55%,#FBB291); background-size: 200% 100%; }
 .grad-bg:hover { animation: shift 1.6s linear infinite; }
 @keyframes shift { to { background-position: -200% 0; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { animation: marquee 28s linear infinite; }
-@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
-
-.has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
-.has-cursor input, .has-cursor textarea { cursor: text; }
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
-body { -webkit-tap-highlight-color: transparent; }
+.outline-text { color: transparent; -webkit-text-stroke: 1.5px rgba(127,91,181,.28); }
+
+/* Whole-site colour-changing background (opacity only, so it stays smooth on phones) */
+.bg-flow { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(160deg,#FFF8F0,#FFE9D6); }
+.bg-flow::before, .bg-flow::after { content: ""; position: absolute; inset: 0; will-change: opacity; }
+.bg-flow::before { background: linear-gradient(200deg,#E9DBFA 0%,#FFD3DC 55%,#FFEBDD 100%); animation: flowA 12s ease-in-out infinite alternate; }
+.bg-flow::after { background: linear-gradient(120deg,#FFD9BD 0%,#FBBFC8 50%,#DCCBF3 100%); opacity: 0; animation: flowB 20s ease-in-out infinite alternate; }
+@keyframes flowA { from { opacity: 0; } to { opacity: 1; } }
+@keyframes flowB { 0%,20% { opacity: 0; } to { opacity: .9; } }
+
+@media (max-width: 767px) {
+  .marquee { animation-duration: 36s; }
+  .grad-bg:hover { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
