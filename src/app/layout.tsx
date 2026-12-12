@@ -3,7 +3,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Urban Sync — Websites, brands and video that move",
   description: "Urban Sync is a creative digital studio: websites, web apps, branding, video and marketing.",
-  icons: { icon: "/logo/urban-sync-logo.jpg" },
+  icons: { icon: "/logo/urban-sync-logo.svg" },
 };
 export const viewport: Viewport = { themeColor: "#FFF8F0" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
