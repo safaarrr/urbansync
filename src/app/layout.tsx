@@ -14,7 +14,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
       </head>
-      <body className="font-sans"><PageTransitionProvider>{children}</PageTransitionProvider></body>
+      <body className="font-sans"><div className="bg-flow" aria-hidden /><PageTransitionProvider>{children}</PageTransitionProvider></body>
     </html>
   );
 }
