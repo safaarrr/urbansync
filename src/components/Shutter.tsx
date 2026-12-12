@@ -8,9 +8,9 @@ const STRIPS = 5;
 export default function Shutter({ children, label, tone = "bg-ink" }: { children: ReactNode; label: string; tone?: string }) {
   const vp = { once: true, margin: "0px 0px -20% 0px" };
   return (
-    <div className="relative">
+    <div className="relative isolate">
       {children}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-30 flex overflow-hidden" style={{ height: "min(100%, 100svh)" }}>
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-30 flex overflow-hidden">
         {Array.from({ length: STRIPS }).map((_, i) => (
           <motion.div key={i} className={`relative h-full flex-1 will-change-transform ${tone}`} style={{ originY: 0, marginRight: -1 }}
             initial={{ scaleY: 1 }} whileInView={{ scaleY: 0 }} viewport={vp}
