@@ -1,4 +1,5 @@
 import Loader from "@/components/Loader";
+import Cursor from "@/components/Cursor";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -11,7 +12,7 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <>
-      <Loader /><Navbar />
+      <Loader /><Cursor /><Navbar />
       <main><Hero /><About /><Services /><Portfolio /><Process /><WhyUs /><Contact /></main>
       <Footer />
     </>
