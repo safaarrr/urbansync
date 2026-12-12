@@ -10,7 +10,7 @@ export default function WhyUs() {
         <h2 className="font-display text-4xl font-bold md:text-6xl"><SplitText text="Why teams choose Urban Sync" /></h2>
         <div className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-white/10 md:grid-cols-2">
           {reasons.map((r) => (
-            <motion.div key={r.title} whileHover={{ backgroundColor: "rgba(127,91,181,0.35)" }} className="bg-ink p-8 transition-colors md:p-10">
+            <motion.div key={r.title} whileHover={{ backgroundColor: "rgba(127,91,181,0.35)" }} className="bg-ink p-6 transition-colors md:p-10">
               <h3 className="font-display text-2xl font-bold">{r.title}</h3>
               <p className="mt-3 text-cream/70">{r.text}</p>
             </motion.div>
