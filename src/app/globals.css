@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html { scroll-behavior: smooth; }
+body { background: #FFF8F0; color: #2A1840; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::selection { background: #F08C9B; color: #fff; }
+:focus-visible { outline: 2px solid #7F5BB5; outline-offset: 3px; border-radius: 6px; }
+.grad-text { background: linear-gradient(90deg,#7F5BB5,#F08C9B 55%,#FBB291); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grad-bg { background: linear-gradient(90deg,#7F5BB5,#F08C9B 55%,#FBB291); background-size: 200% 100%; }
+.grad-bg:hover { animation: shift 1.6s linear infinite; }
+@keyframes shift { to { background-position: -200% 0; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 28s linear infinite; }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
