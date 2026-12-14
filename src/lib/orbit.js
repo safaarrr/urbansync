@@ -130,7 +130,7 @@ if(ro)ro.disconnect();if(io)io.disconnect();root.removeAttribute('data-dragging'
 
 /* mount (desktop and mobile settings) */
 var BASE={baseWidth:1400,rotation:-4,duration:42,direction:'normal',fill:true,depth:.85,itemRadius:16,shadow:.3,hoverScale:1.08,hoverSpeed:.3,draggable:true,clickToFront:true,intro:true};
-var DESK={radiusX:560,radiusY:130,itemSize:230},MOB={radiusX:230,radiusY:140,itemSize:240};
+var DESK={radiusX:560,radiusY:130,itemSize:230},MOB={radiusX:175,radiusY:270,itemSize:190};
 var mq=window.matchMedia('(max-width:700px)'),eng=null,first=true;
 function mount(){
 if(eng){eng.destroy();eng=null}
