@@ -4,14 +4,27 @@ import { CheckCircle2, Send } from "lucide-react";
 import { useState } from "react";
 import SplitText from "./ui/SplitText";
 export default function Contact() {
-  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
-  const [error, setError] = useState("");
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  const [status, setStatus] = useState<"idle" | "done">("idle");
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    setStatus("sending");
-    const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
-    if (res.ok) { setStatus("done"); form.reset(); } else { setError((await res.json()).error ?? "Something went wrong."); setStatus("error"); }
+    const data = new FormData(form);
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    const text = [
+      "New Urban Sync project enquiry",
+      "",
+      `Name: ${name}`,
+      `Email: ${email}`,
+      "",
+      "Project details:",
+      message,
+    ].join("\n");
+    const whatsappUrl = `https://wa.me/918075641889?text=${encodeURIComponent(text)}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    setStatus("done");
+    form.reset();
   }
   const field = "w-full rounded-2xl border border-ink/15 bg-white/70 px-5 py-4 outline-none transition focus:border-violet focus:ring-4 focus:ring-violet/15";
   return (
@@ -25,12 +38,11 @@ export default function Contact() {
           <input name="name" required placeholder="Your name" aria-label="Your name" className={field} />
           <input name="email" type="email" required placeholder="Email address" aria-label="Email address" className={field} />
           <textarea name="message" required rows={5} placeholder="About your project" aria-label="About your project" className={field} />
-          <motion.button whileTap={{ scale: 0.96 }} disabled={status === "sending"} className="grad-bg inline-flex items-center gap-2 rounded-full px-8 py-4 font-medium text-white shadow-lg shadow-rose/30 disabled:opacity-60">
-            {status === "sending" ? "Sending…" : "Send message"} <Send size={18} />
+          <motion.button whileTap={{ scale: 0.96 }} className="grad-bg inline-flex items-center gap-2 rounded-full px-8 py-4 font-medium text-white shadow-lg shadow-rose/30">
+            Send via WhatsApp <Send size={18} />
           </motion.button>
           <AnimatePresence mode="wait">
-            {status === "done" && <motion.p key="d" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-2 font-medium text-violet" role="status"><CheckCircle2 size={18} /> Message sent. We will reply soon.</motion.p>}
-            {status === "error" && <motion.p key="e" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-red-600" role="alert">{error}</motion.p>}
+            {status === "done" && <motion.p key="d" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-2 font-medium text-violet" role="status"><CheckCircle2 size={18} /> WhatsApp opened with your message. Tap Send in WhatsApp to submit it.</motion.p>}
           </AnimatePresence>
         </form>
       </div>
