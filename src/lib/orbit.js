@@ -99,7 +99,7 @@ wake()}
 function onUp(e){endDrag(e,false)}function onCancel(e){endDrag(e,true)}
 function openProject(i){
 if(i===4){window.open('https://meenakshibridals.com/','_blank','noopener,noreferrer');return}
-var src=i===0?'/projects/videos/mens-wear-shop.mp4':i===5?'/projects/videos/promotion.mp4':null;
+var src=i===0?'/projects/videos/Men's Wear Shop(1).mp4':i===5?'/projects/videos/Promotion.mp4':null;
 if(!src)return;
 var old=document.getElementById('orbit-project-dialog');if(old)old.remove();
 var dialog=document.createElement('dialog');dialog.id='orbit-project-dialog';
