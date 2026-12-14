@@ -97,7 +97,20 @@ var now=performance.now();st.suppressUntil=now+400;var s=d.samples;
 if(!cancelled&&s.length>1&&d.rate){var a=s[0],b=s[s.length-1];if(b[0]>a[0]&&now-b[0]<80)st.glide=clamp((b[1]-a[1])/(b[0]-a[0])*1000/d.rate,-3,3)}
 wake()}
 function onUp(e){endDrag(e,false)}function onCancel(e){endDrag(e,true)}
-function onClick(e){if(performance.now()<st.suppressUntil){e.preventDefault();e.stopPropagation();st.suppressUntil=0;return}var i=itemIndex(e.target);if(i>=0&&cfg.clickToFront)toFront(i)}
+function openProject(i){
+if(i===4){window.open('https://meenakshibridals.com/','_blank','noopener,noreferrer');return}
+var src=i===0?'/projects/videos/mens-wear-shop.mp4':i===5?'/projects/videos/promotion.mp4':null;
+if(!src)return;
+var old=document.getElementById('orbit-project-dialog');if(old)old.remove();
+var dialog=document.createElement('dialog');dialog.id='orbit-project-dialog';
+dialog.style.cssText='width:min(900px,92vw);max-height:90vh;padding:14px;border:1px solid rgba(127,91,181,.22);border-radius:22px;background:#fff8f3;color:#2a1840;box-shadow:0 24px 80px rgba(25,12,40,.35);';
+dialog.innerHTML='<form method="dialog" style="display:flex;justify-content:flex-end;margin-bottom:8px"><button aria-label="Close video" style="border:0;border-radius:999px;padding:8px 14px;background:#2a1840;color:white;font-size:18px;cursor:pointer">×</button></form><video controls playsinline style="display:block;width:100%;max-height:76vh;border-radius:14px;background:#100b18"></video>';
+var video=dialog.querySelector('video');video.src=src;
+dialog.addEventListener('close',function(){video.pause();video.removeAttribute('src');video.load();dialog.remove()});
+dialog.addEventListener('click',function(ev){if(ev.target===dialog)dialog.close()});
+document.body.appendChild(dialog);dialog.showModal();video.play().catch(function(){});
+}
+function onClick(e){if(performance.now()<st.suppressUntil){e.preventDefault();e.stopPropagation();st.suppressUntil=0;return}var i=itemIndex(e.target);if(i>=0){e.preventDefault();if(i===0||i===4||i===5)openProject(i);else if(cfg.clickToFront)toFront(i)}}
 function onMotion(){st.reduced=!!(query&&query.matches);wake()}
 var ev=[['pointerenter',onEnter],['pointerleave',onLeave],['pointerover',onOver],['pointerdown',onDown],['pointermove',onMove],['pointerup',onUp],['pointercancel',onCancel],['lostpointercapture',onCancel],['click',onClick]];
 ev.forEach(function(x){root.addEventListener(x[0],x[1])});
@@ -128,7 +141,7 @@ root.style.aspectRatio=String((cfg.radiusX*2+cfg.itemSize*1.6)/(cfg.radiusY*2+cf
 if(cfg.intro)root.setAttribute('data-intro','');else root.removeAttribute('data-intro');
 var h='<svg class="orbit-path-svg" preserveAspectRatio="none" style="z-index:0;visibility:hidden" aria-hidden="true"><path data-orbit-path d="'+path+'" fill="none" transform="rotate('+cfg.rotation+' '+m+' '+m+')"/></svg>';
 tiles.forEach(function(t,i){h+='<div class="orbit-item" data-orbit-item="'+i+'" data-clickable><div class="orbit-item-inner"><img class="orbit-image" src="'+art(i,t[0],t[1])+'" alt="'+esc(t[0])+'" draggable="false" decoding="async"></div></div>'});
-h+='<div class="orbit-center-content" data-orbit-center><div class="orb-c"><b>Our work</b><span>Drag to spin &middot; click a work to bring it forward</span></div></div>';
+h+='<div class="orbit-center-content" data-orbit-center><div class="orb-c"><b>Our work</b><span>Drag to spin &middot; click a work to view</span></div></div>';
 root.innerHTML=h;eng=createEngine(cfg);eng.refresh();first=false}
 mount();
 if(mq.addEventListener)mq.addEventListener('change',mount);
