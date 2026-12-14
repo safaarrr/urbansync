@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 export async function POST(req: Request) {
   const { name, email, message } = await req.json().catch(() => ({}));
-  if (!name || !email || !message || !/^\\S+@\\S+\\.\\S+$/.test(email))
+  if (!name || !email || !message || !/^\S+@\S+\.\S+$/.test(email))
     return NextResponse.json({ error: "Please fill in your name, a valid email and a message." }, { status: 400 });
   const hook = process.env.CONTACT_WEBHOOK_URL;
   if (hook) {
