@@ -17,7 +17,7 @@ var H=[30,56,90,48,110,70,40,96,60,34,80,50,26],s='<rect x="20" y="24" width="12
 H.forEach(function(h,k){s+='<rect x="'+(20+k*20)+'" y="'+(140-h/2)+'" width="10" height="'+h+'" rx="5" fill="'+(k%2?'#FFB27A':'#fff')+'"/>'});
 return s}
 function art(i,t,sv){var c=COL[i%6],tc=LIGHT[i%6]?'#0B0B0D':'#fff';
-var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs><rect width="300" height="300" fill="url(#g)"/>'+body(i%6)+'<text x="20" y="246" '+F+' font-size="13" fill="'+tc+'" opacity=".75">'+esc(sv)+'</text><text x="20" y="274" '+F+' font-size="20" font-weight="800" fill="'+tc+'">'+esc(t)+'</text></svg>';
+var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs><rect width="300" height="300" fill="url(#g)"/>'+body(i%6)+'<text x="20" y="246" '+F+' font-size="13" fill="'+tc+'" opacity=".75">'+esc(sv)+'</text><text x="20" y="268" '+F+' font-size="20" font-weight="800" fill="'+tc+'">'+esc(t)+'</text><text x="20" y="291" '+F+' font-size="11" font-weight="700" fill="'+tc+'" opacity=".9">Click to view ↗</text></svg>';
 return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
 
 /* engine */
